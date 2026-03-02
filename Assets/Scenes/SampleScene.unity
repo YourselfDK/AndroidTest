@@ -812,7 +812,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d01d7d9703bdb1248a51c6b31495e277, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  enemyPrefab: {fileID: 1253650516852836784, guid: 53d73661497dd52428dd8961dac75e34, type: 3}
+  brickPref:
+  - {fileID: 1253650516852836784, guid: 5228a047106531147990e36cc28f5e6c, type: 3}
+  - {fileID: 1253650516852836784, guid: 8c48753406478ca428a5ce0e543f8b01, type: 3}
   spawnRate: 1
   scoreText: {fileID: 1871831989}
 --- !u!1 &1396625609
@@ -1310,6 +1312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: enemySprite
       objectReference: {fileID: 0}
+    - target: {fileID: 1253650516852836784, guid: 53d73661497dd52428dd8961dac75e34, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5570094233987571721, guid: 53d73661497dd52428dd8961dac75e34, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.15
@@ -1372,7 +1378,7 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 9889699}
   - {fileID: 702002707}
-  - {fileID: 725297188588430059}
   - {fileID: 238543931}
   - {fileID: 1091652998}
   - {fileID: 36489714}
+  - {fileID: 725297188588430059}

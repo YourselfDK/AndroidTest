@@ -3,7 +3,7 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    public GameObject enemyPrefab;
+    public GameObject[] brickPref = new GameObject[2];
 
     [SerializeField] float spawnRate;
 
@@ -28,7 +28,8 @@ public class GameManager : MonoBehaviour
 
         Vector2 worldPos = Camera.main.ViewportToWorldPoint(viewPortPos);
 
-        Instantiate(enemyPrefab, worldPos, Quaternion.identity);
+        int randomIndex = Random.Range(0, brickPref.Length);
+        Instantiate(brickPref[randomIndex], worldPos, Quaternion.identity);
 
         player.playerStats.changeScore(1);
 
