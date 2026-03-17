@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 abstract class BaseEnemy : MonoBehaviour
 {
@@ -18,6 +19,13 @@ abstract class BaseEnemy : MonoBehaviour
         Vector3 viewportPos = Camera.main.WorldToViewportPoint(transform.position);
 
         if (viewportPos.y < 0f)
+        {
+            Destroy(gameObject);
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("PowerProjectile"))
         {
             Destroy(gameObject);
         }

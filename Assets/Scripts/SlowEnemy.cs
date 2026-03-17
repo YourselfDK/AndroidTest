@@ -4,6 +4,7 @@ class SlowEnemy : BaseEnemy
 {
     private void Awake()
     {
-        gravityScale = 2f;
+        GetComponent<SpriteRenderer>().color = Color.blue;
+        gravityScale = 0.5f;
     }
 }

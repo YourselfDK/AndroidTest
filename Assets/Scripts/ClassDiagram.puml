@@ -1,0 +1,41 @@
+﻿@startuml
+class BaseEnemy <<abstract>> {
+}
+class DodgerAttributes {
+    + curScore : int
+    + changeHealth(effectOnHealth : int) : void
+    + changeScore(effecOnScore : int) : void
+    + getHealth() : int
+    + getMaxHealth() : int
+    + getScore() : int
+}
+class Enemy {
+}
+class FastEnemy {
+    - Awake() : void
+}
+class GameManager {
+    - player : Player
+    - Start() : void
+    - Update() : void
+}
+class InputSys {
+    + IsPressing(Vector2 : out) : bool
+}
+class Player {
+    + playerStats : DodgerAttributes
+    - OnTriggerEnter2D(collision : Collider2D) : void
+}
+class SlowEnemy {
+    - Awake() : void
+}
+MonoBehaviour <|-- BaseEnemy
+MonoBehaviour <|-- Enemy
+BaseEnemy <|-- FastEnemy
+MonoBehaviour <|-- GameManager
+MonoBehaviour <|-- InputSys
+MonoBehaviour <|-- Player
+BaseEnemy <|-- SlowEnemy
+GameManager --> Player : field
+Player --> DodgerAttributes : field
+@enduml
